@@ -1,0 +1,115 @@
+[gd_scene format=3 uid="uid://dg7nt3lj4q46h"]
+
+[ext_resource type="Script" uid="uid://bkv0e4qou4tqw" path="res://Scripts/Main.cs" id="1_bo1nx"]
+[ext_resource type="Texture2D" uid="uid://c0d2als64ihs" path="res://icon.svg" id="1_jjgbg"]
+[ext_resource type="Script" uid="uid://jk0mmhatf7v3" path="res://Scripts/UI/Hud.cs" id="2_8gbba"]
+[ext_resource type="Script" uid="uid://bws1oun63jnfw" path="res://Scripts/CameraController.cs" id="4_jjvhh"]
+[ext_resource type="PackedScene" uid="uid://cuf6yhlt3o7xt" path="res://Prefabs/GeneratorNode.tscn" id="5_kry3j"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_bo1nx"]
+bg_color = Color(0.11489678, 0.11489683, 0.11489671, 1)
+corner_radius_top_left = 14
+corner_radius_top_right = 14
+corner_radius_bottom_right = 14
+corner_radius_bottom_left = 14
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_jjgbg"]
+bg_color = Color(0.25929368, 0.25929374, 0.2592936, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[node name="Main" type="Node2D" unique_id=713945015]
+script = ExtResource("1_bo1nx")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=783513951]
+visible = false
+
+[node name="HUD" type="Control" parent="CanvasLayer" unique_id=2001924750]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("2_8gbba")
+
+[node name="PanelContainer" type="PanelContainer" parent="CanvasLayer/HUD" unique_id=1406831678]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_bottom = 64.0
+grow_horizontal = 2
+size_flags_horizontal = 3
+size_flags_vertical = 17
+theme_override_styles/panel = SubResource("StyleBoxFlat_bo1nx")
+
+[node name="HBoxContainer" type="HBoxContainer" parent="CanvasLayer/HUD/PanelContainer" unique_id=200607756]
+layout_mode = 2
+
+[node name="Left" type="HBoxContainer" parent="CanvasLayer/HUD/PanelContainer/HBoxContainer" unique_id=2048515612]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="MarginContainer" type="MarginContainer" parent="CanvasLayer/HUD/PanelContainer/HBoxContainer/Left" unique_id=486399772]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/margin_left = 6
+theme_override_constants/margin_top = 6
+theme_override_constants/margin_right = 6
+theme_override_constants/margin_bottom = 6
+
+[node name="Panel" type="Panel" parent="CanvasLayer/HUD/PanelContainer/HBoxContainer/Left/MarginContainer" unique_id=1102832136]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_styles/panel = SubResource("StyleBoxFlat_jjgbg")
+
+[node name="EnergyText" type="RichTextLabel" parent="CanvasLayer/HUD/PanelContainer/HBoxContainer/Left/MarginContainer/Panel" unique_id=374574850]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 3
+bbcode_enabled = true
+text = "Energy: [0.00]"
+fit_content = true
+vertical_alignment = 1
+
+[node name="Right" type="HBoxContainer" parent="CanvasLayer/HUD/PanelContainer/HBoxContainer" unique_id=1866980465]
+layout_mode = 2
+size_flags_horizontal = 3
+alignment = 2
+
+[node name="MarginContainer" type="MarginContainer" parent="CanvasLayer/HUD/PanelContainer/HBoxContainer/Right" unique_id=1409770435]
+layout_mode = 2
+theme_override_constants/margin_left = 6
+theme_override_constants/margin_top = 6
+theme_override_constants/margin_right = 6
+theme_override_constants/margin_bottom = 6
+
+[node name="MenuButton" type="Button" parent="CanvasLayer/HUD/PanelContainer/HBoxContainer/Right/MarginContainer" unique_id=149397440]
+custom_minimum_size = Vector2(52, 0)
+layout_mode = 2
+icon = ExtResource("1_jjgbg")
+icon_alignment = 1
+expand_icon = true
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=800751262]
+script = ExtResource("4_jjvhh")
+
+[node name="Nodes" type="Node2D" parent="." unique_id=1497224552]
+
+[node name="GeneratorNode" parent="Nodes" unique_id=1584273800 instance=ExtResource("5_kry3j")]
+offset_left = -8.0
+offset_top = -48.0
+offset_right = 104.0
+offset_bottom = 56.0
+BaseResourceToGenerate = 1.0
+BaseTimeout = 1.0
+Id = "test"
+Title = "Test"
+BaseCost = 10.0
+CostMultiplier = 2.0
